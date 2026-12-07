@@ -7,14 +7,16 @@
   <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
   <meta http-equiv="Pragma" content="no-cache" />
   <meta http-equiv="Expires" content="0" />
-  <meta name="kroki-version" content="2.0" />
-  <meta name="kroki-build" content="2.0" />
+  <meta name="kroki-version" content="2.1" />
+  <meta name="kroki-build" content="2.1" />
   <title>Kroki</title>
-  <link rel="icon" type="image/svg+xml" href="src/kroki-icon.svg?v=2.0" />
-  <link rel="stylesheet" href="src/home.css?v=2.0" />
-  <link rel="stylesheet" href="src/editor.css?v=2.0" />
-  <link rel="stylesheet" href="src/editor-line.css?v=2.0" />
-  <link rel="stylesheet" href="src/touch-controls.css?v=2.0" />
+  <link rel="icon" type="image/svg+xml" href="src/kroki-icon.svg?v=2.1" />
+  <link rel="stylesheet" href="src/home.css?v=2.1" />
+  <link rel="stylesheet" href="src/editor.css?v=2.1" />
+  <link rel="stylesheet" href="src/editor-line.css?v=2.1" />
+  <link rel="stylesheet" href="src/touch-controls.css?v=2.1" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <meta name="theme-color" content="#0f766e" />
 </head>
 
 <body>
@@ -25,7 +27,7 @@
           <span class="home-logo" aria-hidden="true">
             <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5v22h22L5 5Z"/><path d="M10 17v5h5M5 10h2M5 15h2M5 20h2M12 27v-2M17 27v-2M22 27v-2M14 16 24 6l4 4-10 10-5 1 1-5Z M22 8l4 4"/></svg>
           </span>
-          <div><h1 class="home-ust-baslik">Kroki</h1><p class="home-alt-baslik">Trafik Kaza Krokisi Çizim Sistemi <span id="homeVersion" class="home-version" aria-label="Sürüm 2.0">(Versiyon: 2.0)</span></p><p class="offline-status" data-offline-status role="status" aria-live="polite"></p></div>
+          <div><h1 class="home-ust-baslik">Kroki</h1><p class="home-alt-baslik">Trafik Kaza Krokisi Çizim Sistemi <span id="homeVersion" class="home-version" aria-label="Sürüm 2.0">(Versiyon: 2.1)</span></p><p class="offline-status" data-offline-status role="status" aria-live="polite"></p></div>
         </div>
         <div class="home-ust-aksiyonlar">
           <button id="btnHomeTamEkran" class="home-ust-btn" type="button" aria-pressed="false" aria-label="Tam ekran aç"
@@ -98,7 +100,7 @@
                       stroke-linecap="round"></path>
                   </svg>
                 </span>
-                <span>SVG Yükle</span>
+                <span>SVG Kodu Yapıştır</span>
               </button>
 
               <button id="btnFotografYukle" class="home-nav-btn" type="button">
@@ -110,7 +112,7 @@
                       stroke-linecap="round" stroke-linejoin="round"></path>
                   </svg>
                 </span>
-                <span>Fotoğraf Yükle</span>
+                <span>Fotoğraf Açma</span>
               </button>
         </nav>
         <section class="home-kutuphane" aria-labelledby="homeListeBaslik">
@@ -133,34 +135,11 @@
       <div id="homeUploadModal" class="modal-panel gizli" role="dialog" aria-modal="true" aria-labelledby="homeUploadTitle">
         <div class="home-modal">
           <header class="home-modal-header">
-            <div><h2 id="homeUploadTitle">SVG Dosyası Yükle</h2><p id="homeUploadHint">Kroki ile kaydedilmiş çiziminizi açın.</p></div>
+            <div><h2 id="homeUploadTitle">SVG Kodu Yapıştır</h2><p id="homeUploadHint">Bluetooth ile gelen SVG için Dosyalar uygulamasından Paylaş → Kroki'yi seçin.</p></div>
             <button class="home-icon-btn" type="button" data-modal-close aria-label="Yükleme penceresini kapat">✕</button>
           </header>
-          <div id="homeUploadTabs" class="home-upload-tabs" role="tablist" aria-label="SVG yükleme yöntemi">
-            <button id="homeUploadFileTab" type="button" role="tab" data-upload-tab="file" aria-selected="true" aria-controls="homeUploadFilePanel">Dosya Seç / Sürükle</button>
-            <button id="homeUploadPasteTab" type="button" role="tab" data-upload-tab="paste" aria-selected="false" aria-controls="homeUploadPastePanel" tabindex="-1">SVG Kodu Yapıştır</button>
-          </div>
-          <div class="home-modal-body">
-            <input id="homeUploadInput" type="file" accept=".svg,image/svg+xml" hidden />
-            <div id="homeUploadFilePanel" role="tabpanel" aria-labelledby="homeUploadFileTab">
-              <button id="homeUploadPick" class="home-upload-drop" type="button">
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3v12M7 8l5-5 5 5M4 15v6h16v-6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                <strong>Dosya seçmek için dokunun</strong>
-                <span>veya dosyanızı buraya sürükleyip bırakın</span>
-                <small id="homeUploadFormats">SVG</small>
-              </button>
-              <div id="homeUploadSelected" class="home-upload-selected gizli">
-                <div id="homeUploadPreview" class="home-upload-preview">
-                  <p id="homeUploadPreviewStatus" role="status"></p>
-                </div>
-                <div class="home-upload-selected-info">
-                  <strong id="homeUploadFilename"></strong><span id="homeUploadFilesize"></span>
-                  <button id="homeUploadConfirm" class="home-primary-btn" type="button">Aç ve Düzenle</button>
-                  <button id="homeUploadChange" class="home-text-btn" type="button">Farklı Dosya Seç</button>
-                </div>
-              </div>
-            </div>
-            <div id="homeUploadPastePanel" class="gizli" role="tabpanel" aria-labelledby="homeUploadPasteTab">
+            <div class="home-modal-body">
+              <div id="homeUploadPastePanel">
               <label for="homeUploadCode">SVG kodunu yapıştırın</label>
               <textarea id="homeUploadCode" rows="7" spellcheck="false" placeholder="&lt;svg …&gt;…&lt;/svg&gt;"></textarea>
               <button id="homeUploadPasteConfirm" class="home-primary-btn" type="button">Kodu İçe Aktar ve Düzenle</button>
@@ -177,7 +156,6 @@
           <iframe id="homeGuideFrame" title="Kroki kullanım kılavuzu"></iframe>
         </div>
       </div>
-      <div id="homeDropOverlay" class="home-drop-overlay gizli" aria-hidden="true"><strong>SVG veya fotoğrafı buraya bırakın</strong></div>
     </section>
 
     <section id="editor" class="ekran gizli" aria-label="Kroki editörü">
@@ -1472,83 +1450,84 @@
     </section>
   </div>
 
-  <script src="src/browser-compat.js?v=2.0"></script>
-  <script src="src/responsive-scale.js?v=2.0"></script>
-  <script src="src/kroki-dialog.js?v=2.0"></script>
-  <script src="src/home.js?v=2.0" data-ready-source="src/data/ready-drawings.js?v=2.0" data-guide-source="kilavuz.html?v=2.0"></script>
-  <script src="src/editor-state.js?v=2.0"></script>
-  <script src="src/editor-framing.js?v=2.0"></script>
-  <script src="src/editor-rail.js?v=2.0"></script>
-  <script src="src/editor-camera.js?v=2.0"></script>
-  <script src="src/editor-grid.js?v=2.0"></script>
-  <script src="src/editor-object-edit.js?v=2.0"></script>
-  <script src="src/editor-stroke-style.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-1-tanzim-levhalari.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-2-uyari-levhalari.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-3-bilgi-levhalari.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-4-durma-ve-parketme.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-5-yapim-bakim-ve-onarim.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-6-paneller.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-7-kaplama-isaretleri.generated.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-kontrol-kesimi-custom.js?v=2.0"></script>
-  <script src="src/data/other-symbols.generated.js?v=2.0"></script>
-  <script src="src/data/vehicle-catalog-data.js?v=2.0"></script>
-  <script src="src/data/traffic-sign-direction-data.generated.js?v=2.0"></script>
-  <script src="src/core/trafficSignLayout.js?v=2.0"></script>
-  <script src="src/core/trafficSignInformationLayout.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-direction.js?v=2.0"></script>
-  <script src="src/data/traffic-signs-information.js?v=2.0"></script>
-  <script src="src/core/trafficSignCatalog.js?v=2.0"></script>
-  <script src="src/core/otherSymbolCatalog.js?v=2.0"></script>
-  <script src="src/core/vehicleCatalog.js?v=2.0"></script>
-  <script src="src/core/shapeRegistry.js?v=2.0"></script>
-  <script src="src/core/pathTracePatterns.js?v=2.0"></script>
-  <script src="src/core/styleManager.js?v=2.0"></script>
-  <script src="src/core/editorObjectManager.js?v=2.0"></script>
-  <script src="src/core/photoBackgroundManager.js?v=2.0"></script>
-  <script src="src/core/documentStorage.js?v=2.0"></script>
-  <script src="src/core/documentRecovery.js?v=2.0"></script>
-  <script src="src/core/groupManager.js?v=2.0"></script>
-  <script src="src/core/documentSerializer.js?v=2.0"></script>
-  <script src="src/core/historyManager.js?v=2.0"></script>
-  <script src="src/core/hitTestManager.js?v=2.0"></script>
-  <script src="src/core/controlPointManager.js?v=2.0"></script>
-  <script src="src/core/multiSelectManager.js?v=2.0"></script>
-  <script src="src/core/roadDragPreview.js?v=2.0"></script>
-  <script src="src/core/editorCenterGuide.js?v=2.0"></script>
-  <script src="src/core/selectionManager.js?v=2.0"></script>
-  <script src="src/geometry/lineGeometry.js?v=2.0"></script>
-  <script src="src/geometry/circleGeometry.js?v=2.0"></script>
-  <script src="src/geometry/ellipseGeometry.js?v=2.0"></script>
-  <script src="src/geometry/rectangleGeometry.js?v=2.0"></script>
-  <script src="src/adapters/lineAdapter.js?v=2.0"></script>
-  <script src="src/adapters/arcAdapter.js?v=2.0"></script>
-  <script src="src/adapters/bezierAdapter.js?v=2.0"></script>
-  <script src="src/adapters/circleAdapter.js?v=2.0"></script>
-  <script src="src/adapters/ellipseAdapter.js?v=2.0"></script>
-  <script src="src/adapters/rectangleAdapter.js?v=2.0"></script>
-  <script src="src/adapters/closedShapeAdapter.js?v=2.0"></script>
-  <script src="src/adapters/calloutAdapter.js?v=2.0"></script>
-  <script src="src/adapters/roadAdapter.js?v=2.0"></script>
-  <script src="src/adapters/barrierAdapter.js?v=2.0"></script>
-  <script src="src/core/roadIntersectionEngine.js?v=2.0"></script>
-  <script src="src/adapters/textAdapter.js?v=2.0"></script>
-  <script src="src/adapters/trafficSignAdapter.js?v=2.0"></script>
-  <script src="src/adapters/otherSymbolAdapter.js?v=2.0"></script>
-  <script src="src/adapters/vehicleAdapter.js?v=2.0"></script>
-  <script src="src/core/shapeConversionManager.js?v=2.0"></script>
-  <script src="src/ui/editorTextComposer.js?v=2.0"></script>
-  <script src="src/ui/editorBindings.js?v=2.0"></script>
-  <script src="src/ui/roadBuilder.js?v=2.0"></script>
-  <script src="src/ui/roadInspector.js?v=2.0"></script>
-  <script src="src/ui/vehicleLibrary.js?v=2.0"></script>
-  <script src="src/ui/vehicleCoupling.js?v=2.0"></script>
-  <script src="src/ui/trafficSignLibrary.js?v=2.0"></script>
-  <script src="src/ui/otherSymbolLibrary.js?v=2.0"></script>
-  <script src="src/editor-main-menu.js?v=2.0"></script>
-  <script src="src/ui/touchControlPanel.js?v=2.0"></script>
-  <script src="src/core/offlineManager.js?v=2.0"></script>
-  <script src="src/core/updateManager.js?v=2.0"></script>
+  <script src="src/browser-compat.js?v=2.1"></script>
+  <script src="src/responsive-scale.js?v=2.1"></script>
+  <script src="src/kroki-dialog.js?v=2.1"></script>
+  <script src="src/home.js?v=2.1" data-ready-source="src/data/ready-drawings.js?v=2.1" data-guide-source="kilavuz.html?v=2.1"></script>
+  <script src="src/editor-state.js?v=2.1"></script>
+  <script src="src/editor-framing.js?v=2.1"></script>
+  <script src="src/editor-rail.js?v=2.1"></script>
+  <script src="src/editor-camera.js?v=2.1"></script>
+  <script src="src/editor-grid.js?v=2.1"></script>
+  <script src="src/editor-object-edit.js?v=2.1"></script>
+  <script src="src/editor-stroke-style.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-1-tanzim-levhalari.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-2-uyari-levhalari.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-3-bilgi-levhalari.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-4-durma-ve-parketme.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-5-yapim-bakim-ve-onarim.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-6-paneller.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-7-kaplama-isaretleri.generated.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-kontrol-kesimi-custom.js?v=2.1"></script>
+  <script src="src/data/other-symbols.generated.js?v=2.1"></script>
+  <script src="src/data/vehicle-catalog-data.js?v=2.1"></script>
+  <script src="src/data/traffic-sign-direction-data.generated.js?v=2.1"></script>
+  <script src="src/core/trafficSignLayout.js?v=2.1"></script>
+  <script src="src/core/trafficSignInformationLayout.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-direction.js?v=2.1"></script>
+  <script src="src/data/traffic-signs-information.js?v=2.1"></script>
+  <script src="src/core/trafficSignCatalog.js?v=2.1"></script>
+  <script src="src/core/otherSymbolCatalog.js?v=2.1"></script>
+  <script src="src/core/vehicleCatalog.js?v=2.1"></script>
+  <script src="src/core/shapeRegistry.js?v=2.1"></script>
+  <script src="src/core/pathTracePatterns.js?v=2.1"></script>
+  <script src="src/core/styleManager.js?v=2.1"></script>
+  <script src="src/core/editorObjectManager.js?v=2.1"></script>
+  <script src="src/core/photoBackgroundManager.js?v=2.1"></script>
+  <script src="src/core/documentStorage.js?v=2.1"></script>
+  <script src="src/core/documentRecovery.js?v=2.1"></script>
+  <script src="src/core/groupManager.js?v=2.1"></script>
+  <script src="src/core/documentSerializer.js?v=2.1"></script>
+  <script src="src/core/historyManager.js?v=2.1"></script>
+  <script src="src/core/hitTestManager.js?v=2.1"></script>
+  <script src="src/core/controlPointManager.js?v=2.1"></script>
+  <script src="src/core/multiSelectManager.js?v=2.1"></script>
+  <script src="src/core/roadDragPreview.js?v=2.1"></script>
+  <script src="src/core/editorCenterGuide.js?v=2.1"></script>
+  <script src="src/core/selectionManager.js?v=2.1"></script>
+  <script src="src/geometry/lineGeometry.js?v=2.1"></script>
+  <script src="src/geometry/circleGeometry.js?v=2.1"></script>
+  <script src="src/geometry/ellipseGeometry.js?v=2.1"></script>
+  <script src="src/geometry/rectangleGeometry.js?v=2.1"></script>
+  <script src="src/adapters/lineAdapter.js?v=2.1"></script>
+  <script src="src/adapters/arcAdapter.js?v=2.1"></script>
+  <script src="src/adapters/bezierAdapter.js?v=2.1"></script>
+  <script src="src/adapters/circleAdapter.js?v=2.1"></script>
+  <script src="src/adapters/ellipseAdapter.js?v=2.1"></script>
+  <script src="src/adapters/rectangleAdapter.js?v=2.1"></script>
+  <script src="src/adapters/closedShapeAdapter.js?v=2.1"></script>
+  <script src="src/adapters/calloutAdapter.js?v=2.1"></script>
+  <script src="src/adapters/roadAdapter.js?v=2.1"></script>
+  <script src="src/adapters/barrierAdapter.js?v=2.1"></script>
+  <script src="src/core/roadIntersectionEngine.js?v=2.1"></script>
+  <script src="src/adapters/textAdapter.js?v=2.1"></script>
+  <script src="src/adapters/trafficSignAdapter.js?v=2.1"></script>
+  <script src="src/adapters/otherSymbolAdapter.js?v=2.1"></script>
+  <script src="src/adapters/vehicleAdapter.js?v=2.1"></script>
+  <script src="src/core/shapeConversionManager.js?v=2.1"></script>
+  <script src="src/ui/editorTextComposer.js?v=2.1"></script>
+  <script src="src/ui/editorBindings.js?v=2.1"></script>
+  <script src="src/ui/roadBuilder.js?v=2.1"></script>
+  <script src="src/ui/roadInspector.js?v=2.1"></script>
+  <script src="src/ui/vehicleLibrary.js?v=2.1"></script>
+  <script src="src/ui/vehicleCoupling.js?v=2.1"></script>
+  <script src="src/ui/trafficSignLibrary.js?v=2.1"></script>
+  <script src="src/ui/otherSymbolLibrary.js?v=2.1"></script>
+  <script src="src/editor-main-menu.js?v=2.1"></script>
+  <script src="src/ui/touchControlPanel.js?v=2.1"></script>
+  <script src="src/core/offlineManager.js?v=2.1"></script>
+  <script src="src/core/updateManager.js?v=2.1"></script>
+  <script src="src/share-import.js?v=2.1"></script>
 </body>
 
 </html>
