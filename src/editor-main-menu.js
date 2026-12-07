@@ -1107,8 +1107,8 @@
             ["Yeni Kroki", "Boş bir krokiyle başlayın."],
             ["Şablonlarım", "Kaydettiğiniz bir şablonla başlayın."],
             ["Hazır Çizimler", "Hazır bir çizim seçin."],
-            ["SVG Yükle", "Cihazınıza kaydettiğiniz krokiyi açın."],
-            ["Fotoğraf Yükle", "Kaza yeri fotoğrafı üzerine çizin."]
+            ["SVG Aç", "Dosyalar uygulamasından Paylaş → Kroki’yi seçin veya SVG kodunu yapıştırın."],
+            ["Fotoğraf Aç", "Galeri veya Dosyalar uygulamasından Paylaş → Kroki’yi seçin."]
           ];
           starts.forEach(([label, description]) => {
             const item = document.createElement("li");
@@ -1641,6 +1641,9 @@
   }
 
   function importKrokiSvgText(text) {
+    if (typeof text !== "string" || text.length > 16 * 1024 * 1024) {
+      return notify("SVG dosyası çok büyük veya geçersiz.", "SVG Aç");
+    }
     const parsed = new DOMParser().parseFromString(String(text || ""), "image/svg+xml");
     if (parsed.querySelector("parsererror")) {
       return notify("SVG dosyası okunamadı.", "SVG Yükle");
@@ -1674,20 +1677,6 @@
       });
   }
 
-  function importSvgFile() {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = ".svg,image/svg+xml";
-    input.addEventListener("change", () => {
-      const file = input.files?.[0];
-      if (!file) return;
-      file.text()
-        .then(importKrokiSvgText)
-        .catch(() => notify("SVG dosyası okunamadı.", "SVG Yükle"));
-    }, { once: true });
-    input.click();
-  }
-
   let photoImportPending = false;
   async function importPhoto(file) {
     if (!file || photoImportPending) return false;
@@ -1718,22 +1707,6 @@
       await notify("Fotoğraf okunamadı. JPEG, PNG, WebP, GIF, BMP veya AVIF dosyası seçin.", "Fotoğraf Yükle");
       return false;
     } finally { photoImportPending = false; hideBusy(); }
-  }
-
-  function importPhotoFile() {
-    const input = document.createElement("input");
-    input.type = "file";
-    input.accept = ".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif";
-    input.tabIndex = -1;
-    input.style.cssText = "position:fixed;width:1px;height:1px;opacity:0;pointer-events:none";
-    document.body.append(input);
-    input.addEventListener("cancel", () => input.remove(), { once: true });
-    input.addEventListener("change", () => {
-      const file = input.files?.[0];
-      input.remove();
-      void importPhoto(file);
-    }, { once: true });
-    input.click();
   }
 
   async function handleMenuAction(action) {
@@ -1830,8 +1803,8 @@
     saveTemplate,
     renderStoredLists,
     resetDocument,
-    importSvgFile,
-    importPhotoFile,
+    showShareHelp: () => notify("Kroki’yi Chrome’dan uygulama olarak yükleyin. Galeri veya Dosyalar’da fotoğrafı açıp Paylaş → Kroki’yi seçin.", "Fotoğraf Açma"),
+    showShareError: (message) => notify(message, "Paylaşılan Dosya"),
     importPhoto,
     openEntryPreview,
     importKrokiSvgText

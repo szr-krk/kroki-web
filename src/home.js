@@ -5,26 +5,17 @@
   const fullscreenLabel = document.querySelector("#lblHomeTamEkran");
   const readyList = document.querySelector("#hazirKavsaklarListesi");
   const uploadModal = document.querySelector("#homeUploadModal");
-  const uploadInput = document.querySelector("#homeUploadInput");
   const uploadError = document.querySelector("#homeUploadError");
-  const uploadPreview = document.querySelector("#homeUploadPreview");
-  const uploadPreviewStatus = document.querySelector("#homeUploadPreviewStatus");
   const guideModal = document.querySelector("#homeGuideModal");
-  const dropOverlay = document.querySelector("#homeDropOverlay");
   const panels = { recent: "sonKrokilerListesi", template: "sablonlarimListesi", ready: "hazirKavsaklarListesi" };
   const titles = { recent: "Son Krokiler", template: "Şablonlarım", ready: "Hazır Çizimler" };
   let activeTab = "recent";
   let readyRendered = false;
   let readyLoading = null;
   const readySource = document.currentScript?.dataset.readySource;
-  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.0";
+  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1";
   let modalFocus = null;
-  let uploadKind = "svg";
-  let selectedFile = null;
   let uploadBusy = false;
-  let uploadPreviewImage = null;
-  let uploadPreviewUrl = "";
-  let dragDepth = 0;
   let forcedFullscreenOffUntil = 0;
   let fullscreenPreferred = false;
 
@@ -166,60 +157,7 @@
     }
   }
 
-  function clearUploadPreview() {
-    if (uploadPreviewImage) {
-      uploadPreviewImage.onload = null;
-      uploadPreviewImage.onerror = null;
-      uploadPreviewImage.removeAttribute("src");
-      uploadPreviewImage.remove();
-      uploadPreviewImage = null;
-    }
-    if (uploadPreviewUrl) URL.revokeObjectURL(uploadPreviewUrl);
-    uploadPreviewUrl = "";
-    uploadPreviewStatus.textContent = "";
-    uploadPreviewStatus.classList.remove("gizli");
-  }
-
-  function showUploadPreview(file, svg) {
-    clearUploadPreview();
-    uploadPreviewStatus.textContent = "Önizleme hazırlanıyor…";
-    try {
-
-      const source = svg ? file.slice(0, file.size, "image/svg+xml") : file;
-      uploadPreviewUrl = URL.createObjectURL(source);
-      const image = new Image();
-      uploadPreviewImage = image;
-      image.className = "home-upload-preview-image gizli";
-      image.draggable = false;
-      image.alt = `${file.name} önizlemesi`;
-      image.decoding = "async";
-      image.onload = () => {
-        if (uploadPreviewImage !== image) return;
-        image.classList.remove("gizli");
-        uploadPreviewStatus.classList.add("gizli");
-        uploadPreviewStatus.textContent = "";
-      };
-      image.onerror = () => {
-        if (uploadPreviewImage !== image) return;
-        uploadPreviewStatus.textContent = "Bu dosyanın önizlemesi gösterilemiyor.";
-      };
-      uploadPreview.append(image);
-      image.src = uploadPreviewUrl;
-    } catch {
-      clearUploadPreview();
-      uploadPreviewStatus.textContent = "Bu dosyanın önizlemesi gösterilemiyor.";
-    }
-  }
-
   function clearUpload() {
-    clearUploadPreview();
-    selectedFile = null;
-    uploadInput.value = "";
-    document.querySelector("#homeUploadCode").value = "";
-    document.querySelector("#homeUploadFilename").textContent = "";
-    document.querySelector("#homeUploadFilesize").textContent = "";
-    document.querySelector("#homeUploadSelected").classList.add("gizli");
-    document.querySelector("#homeUploadPick").classList.remove("gizli");
     uploadError.classList.add("gizli");
     uploadError.textContent = "";
   }
@@ -227,8 +165,6 @@
   function closeModals(restoreFocus = true) {
     home.querySelectorAll(".modal-panel").forEach((modal) => modal.classList.add("gizli"));
     clearUpload();
-    dropOverlay.classList.add("gizli");
-    dragDepth = 0;
     if (restoreFocus && modalFocus && !home.classList.contains("gizli")) modalFocus.focus({ preventScroll: true });
     modalFocus = null;
   }
@@ -241,62 +177,16 @@
     modal.querySelector("button").focus({ preventScroll: true });
   }
 
-  function selectUploadTab(kind) {
-    uploadError.classList.add("gizli");
-    home.querySelectorAll("[data-upload-tab]").forEach((button) => {
-      const selected = button.dataset.uploadTab === kind;
-      button.setAttribute("aria-selected", String(selected));
-      button.tabIndex = selected ? 0 : -1;
-    });
-    document.querySelector("#homeUploadFilePanel").classList.toggle("gizli", kind !== "file");
-    document.querySelector("#homeUploadPastePanel").classList.toggle("gizli", kind !== "paste");
-  }
-
-  function openUpload(kind) {
-    if (uploadBusy) return;
-    uploadKind = kind === "image" ? "image" : "svg";
-    openModal(uploadModal);
-    selectUploadTab("file");
-    const svg = uploadKind === "svg";
-    uploadInput.accept = svg ? ".svg,image/svg+xml" : ".jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif";
-    document.querySelector("#homeUploadTitle").textContent = svg ? "SVG Dosyası Yükle" : "Kaza Yeri Fotoğrafı Yükle";
-    document.querySelector("#homeUploadHint").textContent = svg ? "Kroki ile kaydedilmiş çiziminizi açın." : "Fotoğrafı çiziminizin altlığı olarak kullanın.";
-    document.querySelector("#homeUploadFormats").textContent = svg ? "SVG" : "JPG, PNG, WebP, GIF, BMP, AVIF";
-    document.querySelector("#homeUploadTabs").classList.toggle("gizli", !svg);
-    document.querySelector("#homeUploadPick").focus({ preventScroll: true });
-  }
-
   function showUploadError(message) {
     uploadError.textContent = message;
     uploadError.classList.remove("gizli");
   }
 
-  function chooseFile(file) {
-    if (!file || uploadBusy) return;
-    const svg = /\.svg$/i.test(file.name) || file.type === "image/svg+xml";
-    const photo = !svg && (/^image\//i.test(file.type) || /\.(jpe?g|png|webp|gif|bmp|avif)$/i.test(file.name));
-    if ((uploadKind === "svg" && !svg) || (uploadKind === "image" && !photo)) {
-      showUploadError(uploadKind === "svg" ? "Lütfen bir SVG dosyası seçin." : "Lütfen desteklenen bir fotoğraf dosyası seçin.");
-      return;
-    }
-    selectedFile = file;
-    uploadError.classList.add("gizli");
-    document.querySelector("#homeUploadPick").classList.add("gizli");
-    document.querySelector("#homeUploadSelected").classList.remove("gizli");
-    showUploadPreview(file, svg);
-    document.querySelector("#homeUploadFilename").textContent = file.name;
-    document.querySelector("#homeUploadFilesize").textContent = file.size < 1048576
-      ? Math.max(1, Math.round(file.size / 1024)) + " KB" : (file.size / 1048576).toFixed(1) + " MB";
-    selectUploadTab("file");
-    document.querySelector("#homeUploadConfirm").focus({ preventScroll: true });
-  }
-
-  async function confirmUpload(paste) {
+  async function confirmUpload() {
     if (uploadBusy) return;
-    const file = selectedFile;
     const code = document.querySelector("#homeUploadCode").value.trim();
-    if (paste ? !code : !file) {
-      showUploadError(paste ? "Önce SVG kodunu yapıştırın." : "Önce bir dosya seçin.");
+    if (!code) {
+      showUploadError("Önce SVG kodunu yapıştırın.");
       return;
     }
     restoreFullscreen();
@@ -305,8 +195,7 @@
     uploadModal.querySelectorAll("button").forEach((button) => { button.disabled = true; });
     uploadError.classList.add("gizli");
     try {
-      if (paste || uploadKind === "svg") await window.KrokiMainMenu.importKrokiSvgText(paste ? code : await file.text());
-      else await window.KrokiMainMenu.importPhoto(file);
+      await window.KrokiMainMenu.importKrokiSvgText(code);
       if (home.classList.contains("gizli")) closeModals(false);
     } catch (error) {
       console.warn("Home import failed", error);
@@ -329,23 +218,11 @@
   home.querySelectorAll(".modal-panel").forEach((modal) => {
     modal.addEventListener("click", (event) => { if (event.target === modal && !uploadBusy) closeModals(); });
   });
-  document.querySelector("#btnSvgYukle").addEventListener("click", () => openUpload("svg"));
-  document.querySelector("#btnFotografYukle").addEventListener("click", () => openUpload("image"));
-  document.querySelector("#homeUploadPick").addEventListener("click", () => uploadInput.click());
-  document.querySelector("#homeUploadChange").addEventListener("click", () => uploadInput.click());
-  uploadInput.addEventListener("change", () => chooseFile(uploadInput.files[0]));
-  document.querySelector("#homeUploadConfirm").addEventListener("click", () => { void confirmUpload(false); });
-  document.querySelector("#homeUploadPasteConfirm").addEventListener("click", () => { void confirmUpload(true); });
-  home.querySelectorAll("[data-upload-tab]").forEach((button) => {
-    button.addEventListener("click", () => selectUploadTab(button.dataset.uploadTab));
-    button.addEventListener("keydown", (event) => {
-      if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
-      event.preventDefault();
-      const kind = event.key === "Home" ? "file" : event.key === "End" ? "paste" : button.dataset.uploadTab === "file" ? "paste" : "file";
-      selectUploadTab(kind);
-      home.querySelector('[data-upload-tab="' + kind + '"]').focus();
-    });
+  document.querySelector("#btnSvgYukle").addEventListener("click", () => openModal(uploadModal));
+  document.querySelector("#btnFotografYukle").addEventListener("click", () => {
+    window.KrokiMainMenu.showShareHelp();
   });
+  document.querySelector("#homeUploadPasteConfirm").addEventListener("click", () => { void confirmUpload(); });
   document.querySelector("#btnKlavuz").addEventListener("click", () => {
     openModal(guideModal);
     const frame = document.querySelector("#homeGuideFrame");
@@ -361,26 +238,6 @@
     } catch {                                                                     }
   });
 
-  home.addEventListener("dragenter", (event) => {
-    if (!Array.from(event.dataTransfer.types).includes("Files") || uploadBusy) return;
-    event.preventDefault();
-    dragDepth += 1;
-    dropOverlay.classList.remove("gizli");
-  });
-  home.addEventListener("dragover", (event) => { if (Array.from(event.dataTransfer.types).includes("Files")) event.preventDefault(); });
-  home.addEventListener("dragleave", () => {
-    dragDepth = Math.max(0, dragDepth - 1);
-    if (!dragDepth) dropOverlay.classList.add("gizli");
-  });
-  home.addEventListener("drop", (event) => {
-    event.preventDefault();
-    dragDepth = 0;
-    dropOverlay.classList.add("gizli");
-    const file = event.dataTransfer.files[0];
-    if (!file || uploadBusy) return;
-    if (uploadModal.classList.contains("gizli")) openUpload(/\.svg$/i.test(file.name) || file.type === "image/svg+xml" ? "svg" : "image");
-    chooseFile(file);
-  });
   document.addEventListener("keydown", (event) => {
     if (event.defaultPrevented) return;
     const modal = home.querySelector(".modal-panel:not(.gizli)");
