@@ -1,6 +1,6 @@
-# Kroki 2.0 — BT Kurulum ve Güncelleme Rehberi
+# Kroki 2.1 — BT Kurulum ve Güncelleme Rehberi
 
-Teslim sürümü: **2.0** · Tarih: **2 Kasım 2026**
+Teslim sürümü: **2.1** · Tarih: **2 Kasım 2026**
 
 Kroki, tarayıcıda çalışan SVG kroki uygulamasıdır. IIS, Nginx veya Apache üzerinden statik dosya olarak yayımlanır. Sunucuda derleme, paket kurulumu, uygulama servisi ve veritabanı gerekmez.
 
@@ -23,7 +23,7 @@ Kroki, tarayıcıda çalışan SVG kroki uygulamasıdır. IIS, Nginx veya Apache
 2. Uygulamayı sabit bir HTTPS adresinde yayımlayın. Örnek: `https://kroki.kurum.local/`. Ana dosya `index.html` olmalıdır. Çevrimdışı kurulum HTTPS gerektirir; geliştirme için localhost istisnadır.
 3. HTML, JavaScript, CSS, SVG, JSON ve TTF dosyalarının sunulabildiğini doğrulayın. JSON için `application/json`, JavaScript için `text/javascript` veya `application/javascript`, SVG için `image/svg+xml` MIME türünü kullanın.
 4. Sunucunun dosyalara giriş sayfası veya hata sayfası döndürmediğini, dosya içeriklerini değiştirmediğini kontrol edin. `sw.js` uygulamanın yayımlandığı klasörde kalmalıdır.
-5. Chrome veya Edge ile uygulamayı açın. Ana ekranda **Versiyon: 2.0** ve **çevrimdışı kullanıma hazır** durumunu bekleyin.
+5. Chrome veya Edge ile uygulamayı açın. Ana ekranda **Versiyon: 2.1** ve **çevrimdışı kullanıma hazır** durumunu bekleyin.
 6. Kılavuzu bağlantı varken bir kez açın; daha sonra çevrimdışıyken de açılabildiğini kontrol edin.
 7. Aşağıdaki teslim kontrolünü tamamladıktan sonra kullanıcılarla sabit HTTPS adresini paylaşın.
 
@@ -31,11 +31,11 @@ Uygulamanın çalışması için dış internet servisi gerekmez. İlk kurulum v
 
 ## Sürüm ve bağlantı düzeni
 
-2.0 tesliminde HTML içindeki `kroki-version` ve `kroki-build`, `src/version.json` içindeki `version`, `build` ve `guideVersion` değerleri **2.0** olarak eşleşir. Dosya adreslerindeki `?v=2.0` etiketi tarayıcı önbelleğini sürümler. Uygulama açılınca adrese eklenen `?_kroki=2.0`, ilgili sekmenin doğru yayın dosyalarını kullanmasını sağlar; hata veya kullanıcıya ait bir kayıt numarası değildir.
+2.1 tesliminde HTML içindeki `kroki-version` ve `kroki-build`, `src/version.json` içindeki `version`, `build` ve `guideVersion` değerleri **2.1** olarak eşleşir. Dosya adreslerindeki `?v=2.1` etiketi tarayıcı önbelleğini sürümler. Uygulama açılınca adrese eklenen `?_kroki=2.1`, ilgili sekmenin doğru yayın dosyalarını kullanmasını sağlar; hata veya kullanıcıya ait bir kayıt numarası değildir.
 
 Kullanıcılara yalnızca temel adres verilebilir. Uygulama sürüm ekini kendisi yönetir. Dosyaların işlevsel adları ve klasör yolları değiştirilmez.
 
-**Yayımlanmış bir sürüm numarasıyla farklı dosyalar tekrar yayımlanmaz.** Bir sonraki değişiklik ayrı bir yayın olmalıdır; örneğin sürüm ve yayın kimliği **2.1** yapılır. Küçük bir düzeltme için de yeni kimlik gerekir.
+**Yayımlanmış bir sürüm numarasıyla farklı dosyalar tekrar yayımlanmaz.** bir sonraki değişiklik ayrı bir yayın olmalıdır; örneğin sürüm ve yayın kimliği **2.2** yapılır. Küçük bir düzeltme için de yeni kimlik gerekir.
 
 ## Sunucu önbelleği
 
@@ -59,7 +59,7 @@ Ana ekrandaki Kroki simgesi çevrimiçiyken yeşil, çevrimdışıyken gridir. E
 
 Krokiler, şablonlar, tercihler ve kurtarma kayıtları kullanıcının tarayıcısında tutulur; sunucuya gönderilmez ve kullanıcılar arasında ortak değildir. Uygulama önbelleği bu kayıtlardan ayrıdır. Tarayıcıyı kapatıp açmak kayıtları silmez. **Site verilerini silmek çizim ve şablonları da silebilir.** Önemli çalışmalar ayrıca SVG dosyası olarak dışarı kaydedilmelidir.
 
-Yayın adresini, protokolünü veya portunu değiştirmek önceki yerel kayıtlara erişimi etkiler. Normal güncelleme için tarayıcı verilerini temizlemeyin. Tasarım sürümünden 2.0'a geçişte tek seferlik temiz kurulum yapılacaksa önce gerekli krokileri SVG olarak dışarı alın; mümkünse yalnızca uygulama önbelleğini ve service worker kaydını sıfırlayın.
+Yayın adresini, protokolünü veya portunu değiştirmek önceki yerel kayıtlara erişimi etkiler. Normal güncelleme için tarayıcı verilerini temizlemeyin. Tasarım sürümünden 2.1'a geçişte tek seferlik temiz kurulum yapılacaksa önce gerekli krokileri SVG olarak dışarı alın; mümkünse yalnızca uygulama önbelleğini ve service worker kaydını sıfırlayın.
 
 ## Yeni sürüm yayımlama
 
@@ -85,7 +85,7 @@ Tam indirilmiş bir güncelleme bağlantı kesildikten sonra da uygulanabilir. B
 
 ## Teslim kontrolü
 
-- Ana ekranda **Versiyon: 2.0**, adres çubuğunda `?_kroki=2.0` ve çevrimdışı hazır durumu görünür.
+- Ana ekranda **Versiyon: 2.1**, adres çubuğunda `?_kroki=2.1` ve çevrimdışı hazır durumu görünür.
 - Yeni kroki açılır; araç, levha ve sembol eklenir. SVG kaydedilir ve yeniden açılır.
 - **13 Özel Amaçlı → Özel Amaçlı Araç** ile **19 Diğer → Diğer Araç** üzerinde kenar tutamaçları genişliği ve yüksekliği ayrı değiştirir; köşeler mevcut oranı korur. Diğer araçlara bu ek tutamaçlar uygulanmaz.
 - Bağımsız boyutlandırma geri alınır, yinelenir ve SVG kaydedilip açılınca korunur.
@@ -106,3 +106,10 @@ Tam indirilmiş bir güncelleme bağlantı kesildikten sonra da uygulanabilir. B
 | Yerel kayıtlar görünmüyor | Aynı tarayıcı profili, yayın adresi, protokol ve portun kullanıldığını kontrol edin |
 
 Destek için tarayıcı geliştirici konsolunda `Kroki.UpdateManager.getState()` ile etkin ve bekleyen sürüm; `Kroki.OfflineManager.getState()` ile çevrimdışı durum okunabilir. Elle sürüm kontrolü `Kroki.UpdateManager.check({ force: true })` ile yapılır. Bu komutlar normal kullanıcı işlemleri için gerekli değildir.
+
+## Android tablette dosya açma
+
+- HTTPS adresinde Kroki’yi Chrome üzerinden uygulama olarak yükleyin.
+- Bluetooth ile gelen SVG veya fotoğrafı Dosyalar uygulamasından, kamerayla çekilen fotoğrafı Galeri’den **Paylaş → Kroki** ile açın. SVG kodu ana ekrandan ayrıca yapıştırılabilir.
+- Paylaşım adresi `kroki-share` cihazdaki service worker tarafından karşılanır. Yayın sunucusunda bu adrese dosya yükleme hizmeti tanımlamayın.
+- Teslimden önce gerçek tablette Bluetooth SVG, Bluetooth fotoğraf ve Galeri fotoğrafını ayrı ayrı açmayı doğrulayın.
