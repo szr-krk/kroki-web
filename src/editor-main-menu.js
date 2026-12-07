@@ -1803,16 +1803,6 @@
     saveTemplate,
     renderStoredLists,
     resetDocument,
-    showShareHelp: () => dialog()?.instructions({
-      title: "Fotoğraf Açma",
-      message: "Fotoğraf üzerine kroki çizmek için:",
-      steps: [
-        "Kullanacağınız fotoğrafı cihazınızda bulun.",
-        "Fotoğrafı açın ve Paylaş’a dokunun.",
-        "Açılan listede Kroki’yi bulun. Görünmüyorsa Diğer’e dokunun.",
-        "Kroki’yi seçerek devam edin."
-      ]
-    }),
     showShareError: (message) => notify(message, "Paylaşılan Dosya"),
     importPhoto,
     openEntryPreview,

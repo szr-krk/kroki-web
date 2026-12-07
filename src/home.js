@@ -13,7 +13,7 @@
   let readyRendered = false;
   let readyLoading = null;
   const readySource = document.currentScript?.dataset.readySource;
-  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.2";
+  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.3";
   let modalFocus = null;
   let uploadBusy = false;
   let forcedFullscreenOffUntil = 0;
@@ -219,9 +219,6 @@
     modal.addEventListener("click", (event) => { if (event.target === modal && !uploadBusy) closeModals(); });
   });
   document.querySelector("#btnSvgYukle").addEventListener("click", () => openModal(uploadModal));
-  document.querySelector("#btnFotografYukle").addEventListener("click", () => {
-    window.KrokiMainMenu.showShareHelp();
-  });
   document.querySelector("#homeUploadPasteConfirm").addEventListener("click", () => { void confirmUpload(); });
   document.querySelector("#btnKlavuz").addEventListener("click", () => {
     openModal(guideModal);

@@ -1092,8 +1092,7 @@
             </article>
             <article class="card tool-card">
               <span class="tool-icon blue"><svg class="guide-glyph" aria-hidden="true"><use href="#icon-upload"></use></svg></span>
-              <div><h3>SVG Yükle</h3><p>Kroki’dan “SVG Olarak Kaydet” seçeneğiyle oluşturulmuş bir dosyayı yeniden
-                  düzenlemek için açar.</p></div>
+              <div><h3>SVG Kodu Yapıştır</h3><p>Masaüstünde Kroki SVG kodunu açmak için kullanın. Android’de önce Dosyalar → Paylaş → Kroki yolunu tercih edin.</p></div>
             </article>
             <article class="card tool-card">
               <span class="tool-icon warm"><svg class="guide-glyph" aria-hidden="true"><use href="#icon-fullscreen"></use></svg></span>
@@ -1102,8 +1101,7 @@
             </article>
           </div>
 
-          <div class="callout warning"><strong>Önemli:</strong> “SVG Yükle” her SVG resmini açmaz. Yalnızca Kroki
-            tarafından düzenlenebilir olarak kaydedilmiş SVG dosyaları açılır.</div>
+          <div class="callout warning"><strong>Önemli:</strong> Düzenlemeye devam etmek için Kroki’nin kaydettiği çalışma verisini içeren SVG gerekir.</div>
         </section>
 
         <section id="calisma-alani">
@@ -1659,7 +1657,7 @@
             <li><span><strong>Düzenleme açıksa “Tamam”a basın.</strong> Sağdaki ana düğmeler geri gelir.</span></li>
             <li><span><strong>Sağ üstteki üç çizgili “Ana Menü” düğmesine basın.</strong> “SVG Olarak Kaydet”i seçin.</span></li>
             <li><span><strong>Dosyanın indiğini kontrol edin.</strong> Tarayıcının indirmeler listesinde .svg ile biten dosya görünür.</span></li>
-            <li><span><strong>Yarın ana ekranda “SVG Yükle”ye basın.</strong> Kaydettiğiniz dosyayı seçin, önizlemeye bakın ve “Aç ve Düzenle”ye basın.</span></li>
+            <li><span><strong>Dosyayı yeniden açın.</strong> Android’de SVG’yi Dosyalar’dan Kroki’ye paylaşın. Masaüstünde aşağıdaki kod yapıştırma adımlarını izleyin.</span></li>
           </ol>
           <div class="callout"><strong>Sadece resim mi istiyorsunuz?</strong> “Resim Olarak Kaydet”i kullanın.
             PNG bir resimdir. Ayrı ayrı parçaları düzenleyerek devam etmek için SVG dosyasını saklayın.</div>
@@ -1716,10 +1714,15 @@
             <div class="action"><strong>SVG Dosyası İndir</strong><span>Önizlediğiniz çalışmanın düzenlenebilir SVG dosyasını indirir.</span></div>
             <div class="action"><strong>SVG Kodunu Kopyala</strong><span>Çalışmanın SVG metnini panoya kopyalar; kopyalama izni tarayıcıya bağlı olabilir.</span></div>
           </div>
-          <h3 class="mini-heading">Kopyalanmış SVG kodunu açma</h3>
-          <p>Ana ekranda “SVG Yükle”yi açın. “SVG Kodu Yapıştır” sekmesine geçin, Kroki'dan kopyalanmış kodun tamamını
-            yapıştırın ve “Kodu İçe Aktar ve Düzenle”ye basın. Bu yöntem de Kroki çalışma verisini içeren SVG gerektirir;
-            başka bir programın sıradan SVG çizimini düzenlenebilir krokiye çevirmez.</p>
+          <h3 class="mini-heading">Android’de SVG açma</h3>
+          <p>Kroki cihazınızda kurulu değilse Chrome’dan uygulama olarak yükleyin. Dosyalar uygulamasında Kroki SVG dosyasını seçin ve <strong>Paylaş → Kroki</strong> yolunu kullanın. Kroki görünmüyorsa paylaşım menüsünde <strong>Diğer</strong>’e bakın.</p>
+          <h3 class="mini-heading">Masaüstünde SVG kodu yapıştırma</h3>
+          <ol class="steps">
+            <li><span>Kroki SVG kodunu kopyalayın. Kroki önizlemesinde <strong>SVG Kodunu Kopyala</strong>’yı kullanabilir veya kaydettiğiniz SVG’yi metin düzenleyicide açıp kodun tamamını kopyalayabilirsiniz.</span></li>
+            <li><span>Ana ekranda <strong>SVG Kodu Yapıştır</strong>’ı açın ve kodu alana yapıştırın.</span></li>
+            <li><span><strong>Kodu İçe Aktar ve Düzenle</strong>’ye basın.</span></li>
+          </ol>
+          <p>Bu yöntem Android’de de çalışır. Android’de elinizde dosya varsa <strong>Paylaş → Kroki</strong> yolunu tercih edin.</p>
           <div class="term-grid" aria-label="Dosya türleri">
             <div class="term"><strong>PNG resim</strong><span>Paylaşmak, yazdırmak veya belgeye eklemek için.</span></div>
             <div class="term"><strong>SVG çalışma dosyası</strong><span>Daha sonra Kroki’da açıp düzenlemeye devam
@@ -1730,18 +1733,15 @@
         <section id="fotograf-kurtarma">
           <p class="section-kicker">Fotoğraf ve kurtarma</p>
           <h2>Fotoğrafın üstüne çizme ve yarım kalan işe dönme</h2>
-          <h3 class="mini-heading">Kaza yeri fotoğrafını açma</h3>
+          <h3 class="mini-heading">Android’de fotoğraf üzerine kroki çizme</h3>
           <ol class="steps">
-            <li><span><strong>Ana ekranda “Fotoğraf Yükle”ye basın.</strong> Dosya seçme penceresi açılır.</span></li>
-            <li><span><strong>“Dosya seçmek için dokunun” alanına basın.</strong> Cihazınızdaki fotoğrafı seçin.
-              JPEG, PNG ve WebP gibi resim dosyalarını kullanabilirsiniz.</span></li>
-            <li><span><strong>Önizlemeye bakın.</strong> Doğru fotoğrafsa “Aç ve Düzenle”ye basın.
-              Yanlışsa “Farklı Dosya Seç” ile yeniden seçin.</span></li>
-            <li><span><strong>Fotoğrafın üzerine çizgi, yol, araç veya yazı ekleyin.</strong> Fotoğraf bir altlıktır;
-              çizdiğiniz parçalar onun üzerinde görünür.</span></li>
-            <li><span><strong>Fotoğrafı geçici olarak gizlemek için fotoğraf düğmesine basın.</strong>
-              Aynı düğmeye yeniden basınca görünür. Gizlemek fotoğrafı silmez.</span></li>
+            <li><span>Kroki cihazınızda kurulu değilse Chrome’dan uygulama olarak yükleyin.</span></li>
+            <li><span>Fotoğrafı Galeri, Fotoğraflar veya Dosyalar uygulamasında bulun ve <strong>Paylaş</strong>’a dokunun.</span></li>
+            <li><span>Listede <strong>Kroki</strong>’yi bulun. Görünmüyorsa <strong>Diğer</strong>’e dokunun.</span></li>
+            <li><span><strong>Kroki</strong>’yi seçin. Fotoğraf çizim altlığı olarak açılır.</span></li>
+            <li><span>Çizim ekranındaki fotoğraf düğmesiyle altlığı geçici olarak gizleyip yeniden gösterebilirsiniz.</span></li>
           </ol>
+          <p>Masaüstünde yeni bir fotoğrafı doğrudan içe aktarma desteği henüz yok. Android’de fotoğrafı altlık olarak açıp çalışmayı Kroki SVG’si olarak kaydederseniz, SVG kodunu masaüstünde yapıştırarak çalışmaya devam edebilirsiniz.</p>
           <p>Fotoğraf gizliyken alınan çıktıda fotoğraf görünmez; yeniden görünür yapıp dışa aktarırsanız arka plana dahil olur.
             Çizimlerinizin görünürlüğü fotoğraf düğmesinden etkilenmez.</p>
           <h3 class="mini-heading">Yeni sürüm bildirimi gelirse</h3>
@@ -1844,7 +1844,7 @@
       </main>
     </div>
 
-    <footer>Kroki Kullanım Kılavuzu · Adım adım kullanım · Güncelleme: 2 Kasım 2026 · Sürüm 2.1.2</footer>
+    <footer>Kroki Kullanım Kılavuzu · Adım adım kullanım · Güncelleme: 2 Kasım 2026 · Sürüm 2.1.3</footer>
   </div>
 
   <script>
