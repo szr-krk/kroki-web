@@ -101,6 +101,7 @@
     const visible = isVisible();
 
     layer?.setAttribute("display", visible ? "inline" : "none");
+    canvas?.dispatchEvent(new CustomEvent("kroki:photo-visibility", { detail: visible }));
     if (!visibilityButton) return;
     const label = visible ? "Fotoğrafı gizle" : "Fotoğrafı göster";
     visibilityButton.hidden = !backgroundState;

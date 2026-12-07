@@ -19,7 +19,9 @@
     if (stored && typeof stored === "object") preferences = stored;
   } catch (_) {                                                         }
   let gridVisible = typeof preferences.grid === "boolean" ? preferences.grid : true;
-  let snapEnabled = gridVisible && preferences.snap === true;
+  let snapEnabled = preferences.snap === true;
+  let photoVisible = false;
+  let snapPreview = null;
 
   function savePreferences() {
     try {
@@ -81,13 +83,24 @@
     };
   }
 
-  function endGesture() { snapTargets = null; gesturePositionSnapEnabled = true; }
+  function previewSnap(point) {
+    if (gridVisible || !snapEnabled) return;
+    if (!point && !snapPreview) return;
+    snapPreview = point;
+    schedule();
+  }
+
+  function endGesture() {
+    snapTargets = null;
+    gesturePositionSnapEnabled = true;
+    previewSnap(null);
+  }
 
   function beginGesture(excludedIds = [], pointerType = "mouse", options = {}) {
     endGesture();
 
     gesturePositionSnapEnabled = options.positionSnap !== false;
-    if (!gesturePositionSnapEnabled || !gridVisible || !snapEnabled) return;
+    if (!gesturePositionSnapEnabled || !snapEnabled) return;
     const manager = Kroki.EditorObjectManager;
     const state = getViewport();
     if (!(state.zoom > 0)) return;
@@ -147,11 +160,11 @@
   }
 
   function placementSnapStep() {
-    return gridVisible && snapEnabled ? getViewport().minorStep : 0;
+    return snapEnabled ? getViewport().minorStep : 0;
   }
 
-  function snapPoint(point, modifiers = {}) {
-    if (!point || !gesturePositionSnapEnabled || !gridVisible || !snapEnabled || modifiers.ctrlKey || modifiers.metaKey) return point;
+  function calculateSnapPoint(point, modifiers) {
+    if (!point || !gesturePositionSnapEnabled || !snapEnabled || modifiers.ctrlKey || modifiers.metaKey) return point;
     const state = getViewport();
     if (!(state.zoom > 0)) return point;
     const endpoint = nearbyEndpoint(point);
@@ -162,6 +175,12 @@
   }
 
 
+  function snapPoint(point, modifiers = {}) {
+    const snapped = calculateSnapPoint(point, modifiers);
+    previewSnap(snapped === point ? null : snapped);
+    return snapped;
+  }
+
   function snapEndpoint(point, anchor, modifiers = {}) {
     const ordinary = snapPoint(point, modifiers);
     if (!point || !anchor || !gesturePositionSnapEnabled || modifiers.ctrlKey || modifiers.metaKey) return ordinary;
@@ -170,15 +189,16 @@
     const dx = Math.abs(point.x - anchor.x), dy = Math.abs(point.y - anchor.y);
     if (!Number.isFinite(dx + dy) || Math.hypot(dx, dy) <= 1e-7) return ordinary;
     const tolerance = 10 / zoom;
-    if (dy <= tolerance && dy <= dx) return { ...ordinary, y: anchor.y };
-    if (dx <= tolerance) return { ...ordinary, x: anchor.x };
-    return ordinary;
+    const aligned = dy <= tolerance && dy <= dx ? { ...ordinary, y: anchor.y }
+      : dx <= tolerance ? { ...ordinary, x: anchor.x } : ordinary;
+    if (ordinary !== point) previewSnap(aligned);
+    return aligned;
   }
 
   function snapAngle(angle, modifiers = {}) {
     const value = Number(angle);
 
-    if (!Number.isFinite(value) || !gridVisible || !snapEnabled || modifiers.ctrlKey || modifiers.metaKey) {
+    if (!Number.isFinite(value) || !snapEnabled || modifiers.ctrlKey || modifiers.metaKey) {
       return angle;
     }
     const normalized = ((value % 360) + 360) % 360;
@@ -215,10 +235,25 @@
     gridLayer?.setAttribute("width", String(width));
     gridLayer?.setAttribute("height", String(height));
     gridContext.clearRect(0, 0, width, height);
+    if (!gridVisible) {
+      if (snapPreview) {
+        const x = snapPreview.x * state.zoom + state.x;
+        const y = snapPreview.y * state.zoom + state.y;
+        gridContext.beginPath();
+        gridContext.arc(x, y, 4, 0, 2 * Math.PI);
+        gridContext.fillStyle = "#2563eb";
+        gridContext.fill();
+        gridContext.lineWidth = 1.5;
+        gridContext.strokeStyle = "#fff";
+        gridContext.stroke();
+      }
+      return;
+    }
+
     const draw = (spacing, color) => {
       gridContext.beginPath();
       gridContext.strokeStyle = color;
-      gridContext.lineWidth = 1;
+      gridContext.lineWidth = photoVisible ? 0.75 : 1;
       for (let x = ((state.x % spacing) + spacing) % spacing; x < width; x += spacing) {
         const px = Math.floor(x) + 0.5;
         gridContext.moveTo(px, 0); gridContext.lineTo(px, height);
@@ -229,10 +264,10 @@
       }
       gridContext.stroke();
     };
-    draw(state.minorStep * state.zoom, "#e2e8f0");
-    draw(state.majorStep * state.zoom, "#b8c4d2");
+    draw(state.minorStep * state.zoom, photoVisible ? "rgba(226, 232, 240, 0.24)" : "#e2e8f0");
+    draw(state.majorStep * state.zoom, photoVisible ? "rgba(226, 232, 240, 0.45)" : "#b8c4d2");
     gridContext.beginPath();
-    gridContext.strokeStyle = "#93b4e8";
+    gridContext.strokeStyle = photoVisible ? "rgba(147, 180, 232, 0.48)" : "#93b4e8";
     if (state.x >= 0 && state.x < width) {
       gridContext.moveTo(Math.floor(state.x) + 0.5, 0); gridContext.lineTo(Math.floor(state.x) + 0.5, height);
     }
@@ -252,7 +287,7 @@
     viewport = getViewport();
     viewportDirty = false;
     if (!(viewport.zoom > 0) || !viewport.width || !viewport.height) return;
-    if (gridVisible) renderGrid(viewport);
+    if (gridVisible || snapEnabled) renderGrid(viewport);
     renderSnapStep();
   }
 
@@ -260,6 +295,7 @@
     frame = 0;
     if (editor.classList.contains("gizli")) return;
     if (viewportDirty) renderViewport();
+    else if (!gridVisible && snapEnabled && viewport?.zoom > 0) renderGrid(viewport);
   }
 
   function schedule(viewChanged = false) {
@@ -274,20 +310,19 @@
       button.setAttribute("aria-label", active ? on : off);
       button.title = active ? on : off;
     });
-    grid.classList.toggle("gizli", !gridVisible);
+    snapPreview = null;
+    grid.classList.toggle("gizli", !gridVisible && !snapEnabled);
     renderSnapStep();
     schedule(true);
   }
 
   gridButton.addEventListener("click", () => {
     gridVisible = !gridVisible;
-    if (!gridVisible) snapEnabled = false;
     savePreferences();
     syncButtons();
   });
   snapButton.addEventListener("click", () => {
     snapEnabled = !snapEnabled;
-    if (snapEnabled) gridVisible = true;
     savePreferences();
     syncButtons();
   });
@@ -295,7 +330,24 @@
   document.querySelector("#btnEditorZoomOut").addEventListener("click", () => camera.zoomByPercentagePointAtCenter(canvas, -10));
 
 
+  canvas.addEventListener("kroki:photo-visibility", ({ detail }) => {
+    photoVisible = detail;
+    schedule(true);
+  });
+  canvas.addEventListener("pointermove", (event) => {
+    if (gridVisible || !snapEnabled || event.buttons || event.pointerType === "touch") return;
+    snapPoint(pointFromEvent(event), event);
+  });
+  for (const name of ["pointerleave", "pointercancel"]) {
+    canvas.addEventListener(name, () => previewSnap(null));
+  }
+  window.addEventListener("pointerup", () => previewSnap(null));
+  window.addEventListener("blur", () => previewSnap(null));
+  window.addEventListener("keydown", (event) => {
+    if (event.key === "Control" || event.key === "Meta") previewSnap(null);
+  });
   canvas.addEventListener("kroki:viewboxchange", (event) => {
+    snapPreview = null;
     viewBox = event.detail || camera.readViewBox(canvas);
     viewportDirty = true;
     viewport = null;
