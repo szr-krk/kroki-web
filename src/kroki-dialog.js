@@ -3,6 +3,7 @@
   let activeResolve = null;
   let lastFocus = null;
   let toastSeed = 0;
+  let requiresAcknowledgement = false;
 
   const layer = document.createElement("div");
   layer.className = "kroki-dialog-layer gizli";
@@ -74,6 +75,7 @@
     if (!activeResolve) return;
     const resolve = activeResolve;
     activeResolve = null;
+    requiresAcknowledgement = false;
     layer.classList.add("gizli");
     panel.replaceChildren();
     resolve(result);
@@ -91,7 +93,9 @@
   }
 
   function open(options = {}) {
+    if (activeResolve && requiresAcknowledgement) return Promise.resolve(null);
     if (activeResolve) close(null);
+    requiresAcknowledgement = options.requireAcknowledgement === true;
     ensureOverlayHost();
     scheduleFullscreenSync();
     syncViewportHeight();
@@ -110,6 +114,16 @@
       const message = document.createElement("p");
       message.textContent = options.message;
       body.append(message);
+    }
+
+    if (options.steps?.length) {
+      const list = document.createElement("ol");
+      for (const step of options.steps) {
+        const item = document.createElement("li");
+        item.textContent = step;
+        list.append(item);
+      }
+      body.append(list);
     }
 
     let input = null;
@@ -232,14 +246,14 @@
   }
 
   layer.addEventListener("pointerdown", (event) => {
-    if (event.target === layer) close(null);
+    if (event.target === layer && !requiresAcknowledgement) close(null);
   });
 
   document.addEventListener("keydown", (event) => {
     if (!activeResolve) return;
     if (event.key === "Escape") {
       event.preventDefault();
-      close(null);
+      if (!requiresAcknowledgement) close(null);
     }
     if (event.key === "Enter" && panel.classList.contains("is-prompt")) {
       const inputButton = panel.querySelector(".kroki-dialog-btn.primary");
@@ -268,6 +282,9 @@
         message,
         actions: [{ label: "Tamam", value: true, variant: "primary" }]
       });
+    },
+    instructions({ title, message, steps }) {
+      return open({ title, message, steps, requireAcknowledgement: true });
     },
     choice(options = {}) {
       const actions = Array.isArray(options.actions) && options.actions.length
