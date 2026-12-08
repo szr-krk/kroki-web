@@ -41,5 +41,35 @@
         }
       ]
     }
-  }
+  },
+  "file_handlers": [
+    {
+      "action": "./index.html",
+      "accept": {
+        "image/svg+xml": [
+          ".svg"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/webp": [
+          ".webp"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/bmp": [
+          ".bmp"
+        ],
+        "image/avif": [
+          ".avif"
+        ]
+      },
+      "launch_type": "multiple-clients"
+    }
+  ]
 }
