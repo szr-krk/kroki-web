@@ -878,3 +878,30 @@ html:not(.kroki-is-offline) .editor-grid-controls { border-color: #166534; backg
 .stored-doc-start-guide li b { flex: 0 0 120px; color: #334155; font-weight: 600; }
 .stored-doc-start-guide li span { flex: 1 1 190px; }
 .stored-doc-start-note { max-width: 480px; margin: 2px 0 0; padding: 10px 12px; border-left: 3px solid #94a3b8; border-radius: 4px; background: #f1f5f9; color: #475569; text-align: left; font-size: 12px; line-height: 1.6; }
+
+/* Fill the tall sidebar only in the wide landscape layout. */
+@media (min-width: 1000px) and (min-height: 560px) and (min-aspect-ratio: 3/2) {
+  .home-sol {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: repeat(4, minmax(0, 1fr));
+    overflow: hidden;
+  }
+  .home-sol > .home-nav-btn { min-height: 0; }
+  .home-sol > .home-ana-buton {
+    background: #213b59;
+    border-color: #213b59;
+  }
+  .home-sol > .home-ana-buton .mini-ikon {
+    background: #304e70;
+    border-color: #486888;
+    color: #e0f2fe;
+  }
+  .home-sol > .home-ana-buton .home-bos-etiket {
+    background: #304e70;
+    color: #e0f2fe;
+  }
+  @media (hover: hover) {
+    .home-sol > .home-ana-buton:hover { background: #192f49; }
+  }
+}
