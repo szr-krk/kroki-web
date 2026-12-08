@@ -28,6 +28,10 @@ body {
   background: #f3f5f7;
 }
 
+/* Match the app background if fullscreen exposes its backdrop during a viewport resize. */
+:root:fullscreen::backdrop { background-color: #f3f5f7; }
+
+
 body {
   overflow: hidden;
   user-select: none;
