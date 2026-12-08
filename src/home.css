@@ -28,7 +28,7 @@ body {
   background: #f3f5f7;
 }
 
-/* Match the app background if fullscreen exposes its backdrop during a viewport resize. */
+ 
 :root:fullscreen::backdrop { background-color: #f3f5f7; }
 
 
@@ -883,7 +883,7 @@ html:not(.kroki-is-offline) .editor-grid-controls { border-color: #166534; backg
 .stored-doc-start-guide li span { flex: 1 1 190px; }
 .stored-doc-start-note { max-width: 480px; margin: 2px 0 0; padding: 10px 12px; border-left: 3px solid #94a3b8; border-radius: 4px; background: #f1f5f9; color: #475569; text-align: left; font-size: 12px; line-height: 1.6; }
 
-/* Fill the tall sidebar only in the wide landscape layout. */
+ 
 @media (min-width: 1000px) and (min-height: 560px) and (min-aspect-ratio: 3/2) {
   .home-sol {
     display: grid;

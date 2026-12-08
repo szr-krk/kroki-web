@@ -20,7 +20,7 @@
           (declared && declared !== "application/octet-stream" && declared !== type)) {
         throw new Error("invalid-local-file");
       }
-      // The existing editor validates Kroki SVG data and decodes photos locally.
+       
       if (svg) await menu.importKrokiSvgText(await file.text());
       else await menu.importPhoto(new File([file], file.name, { type }));
     } catch {

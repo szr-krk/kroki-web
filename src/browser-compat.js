@@ -8,7 +8,7 @@
   async function requestAppFullscreen() {
     if (isSafari) return;
     const root = document.documentElement;
-    // Keep Android navigation visible across soft-keyboard transitions.
+     
     if (isAndroid && root.requestFullscreen) {
       return root.requestFullscreen({ navigationUI: "show" });
     }

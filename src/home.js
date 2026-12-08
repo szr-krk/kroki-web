@@ -13,7 +13,7 @@
   let readyRendered = false;
   let readyLoading = null;
   const readySource = document.currentScript?.dataset.readySource;
-  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.11";
+  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1";
   let modalFocus = null;
   let uploadBusy = false;
   let forcedFullscreenOffUntil = 0;
