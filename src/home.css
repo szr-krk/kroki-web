@@ -885,6 +885,7 @@ html:not(.kroki-is-offline) .editor-grid-controls { border-color: #166534; backg
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: repeat(4, minmax(0, 1fr));
+    container: kroki-sidebar / size;
     overflow: hidden;
   }
   .home-sol > .home-nav-btn { min-height: 0; }
@@ -901,6 +902,59 @@ html:not(.kroki-is-offline) .editor-grid-controls { border-color: #166534; backg
     background: #304e70;
     color: #e0f2fe;
   }
+  @container kroki-sidebar (min-height: 400px) {
+    .home-sol > .home-nav-btn {
+      position: relative;
+      justify-content: center;
+      gap: 10px;
+      padding: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.2;
+      text-align: center;
+    }
+    .home-sol > .home-nav-btn .mini-ikon {
+      flex-basis: 39px;
+      width: 39px;
+      height: 39px;
+      border-radius: 11px;
+    }
+    .home-sol > .home-nav-btn .mini-ikon svg { width: 22px; height: 22px; }
+    .home-sol > .home-ana-buton .home-bos-etiket {
+      position: absolute;
+      inset-block-start: 7px;
+      inset-inline-end: 8px;
+      font-size: 9px;
+      letter-spacing: .04em;
+    }
+  }
+
+  @container kroki-sidebar (min-height: 500px) {
+    .home-sol > .home-nav-btn {
+      flex-direction: column;
+      gap: 8px;
+      font-size: 17px;
+    }
+    .home-sol > .home-nav-btn .mini-ikon {
+      flex: 0 0 48px;
+      width: 48px;
+      height: 48px;
+      border-radius: 13px;
+    }
+    .home-sol > .home-nav-btn .mini-ikon svg { width: 25px; height: 25px; }
+  }
+
+  @container kroki-sidebar (min-height: 660px) {
+    .home-sol > .home-nav-btn { gap: 12px; font-size: 18px; }
+    .home-sol > .home-nav-btn .mini-ikon {
+      flex-basis: 56px;
+      width: 56px;
+      height: 56px;
+      border-radius: 15px;
+    }
+    .home-sol > .home-nav-btn .mini-ikon svg { width: 28px; height: 28px; }
+  }
+
   @media (hover: hover) {
     .home-sol > .home-ana-buton:hover { background: #192f49; }
   }
