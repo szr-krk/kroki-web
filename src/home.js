@@ -13,7 +13,7 @@
   let readyRendered = false;
   let readyLoading = null;
   const readySource = document.currentScript?.dataset.readySource;
-  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.3";
+  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.5";
   let modalFocus = null;
   let uploadBusy = false;
   let forcedFullscreenOffUntil = 0;
@@ -218,7 +218,22 @@
   home.querySelectorAll(".modal-panel").forEach((modal) => {
     modal.addEventListener("click", (event) => { if (event.target === modal && !uploadBusy) closeModals(); });
   });
-  document.querySelector("#btnSvgYukle").addEventListener("click", () => openModal(uploadModal));
+  const moreActions = document.querySelector("#homeMoreActions");
+  const moreTrigger = moreActions.querySelector("summary");
+  document.querySelector("#btnSvgYukle").addEventListener("click", () => {
+    moreActions.open = false;
+    moreTrigger.focus({ preventScroll: true });
+    openModal(uploadModal);
+  });
+  document.addEventListener("click", (event) => {
+    if (moreActions.open && !moreActions.contains(event.target)) moreActions.open = false;
+  });
+  moreActions.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !moreActions.open) return;
+    event.preventDefault();
+    moreActions.open = false;
+    moreTrigger.focus({ preventScroll: true });
+  });
   document.querySelector("#homeUploadPasteConfirm").addEventListener("click", () => { void confirmUpload(); });
   document.querySelector("#btnKlavuz").addEventListener("click", () => {
     openModal(guideModal);

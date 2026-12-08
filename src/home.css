@@ -124,6 +124,23 @@ html:not(.kroki-is-offline) .editor-grid-controls { border-color: #166534; backg
   border-color: #475569;
 }
 .home-ust-btn svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+.home-more-actions { position: relative; }
+.home-more-actions summary { list-style: none; cursor: pointer; }
+.home-more-actions summary::-webkit-details-marker { display: none; }
+.home-more-panel {
+  position: absolute;
+  z-index: 10;
+  inset-inline-end: 0;
+  inset-block-start: calc(100% + 6px);
+  padding: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 6px 18px rgb(15 23 42 / 14%);
+  white-space: nowrap;
+}
+.home-more-panel button { width: 100%; }
 #home button:focus-visible, .kroki-preview-modal button:focus-visible {
   outline: 3px solid #0d9488;
   outline-offset: 2px;
