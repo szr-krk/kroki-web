@@ -13,7 +13,7 @@
   let readyRendered = false;
   let readyLoading = null;
   const readySource = document.currentScript?.dataset.readySource;
-  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.10";
+  const guideSource = document.currentScript?.dataset.guideSource || "kilavuz.html?v=2.1.11";
   let modalFocus = null;
   let uploadBusy = false;
   let forcedFullscreenOffUntil = 0;
@@ -23,14 +23,6 @@
     if (window.Kroki?.Browser?.fullscreenEnabled === false) return null;
     return document.fullscreenElement || document.webkitFullscreenElement
       || document.mozFullScreenElement || document.msFullscreenElement || null;
-  }
-
-  function requestFullscreen() {
-    if (window.Kroki?.Browser?.fullscreenEnabled === false) return Promise.resolve();
-    const target = document.documentElement;
-    const request = target.requestFullscreen || target.webkitRequestFullscreen
-      || target.mozRequestFullScreen || target.msRequestFullscreen;
-    return request ? Promise.resolve(request.call(target)) : Promise.resolve();
   }
 
   function exitFullscreen() {
@@ -43,7 +35,7 @@
   function restoreFullscreen() {
     if (!Kroki.Browser.fullscreenEnabled) return;
     if (fullscreenPreferred && !currentFullscreen() && Date.now() >= forcedFullscreenOffUntil) {
-      void requestFullscreen().catch(() => {});
+      void Kroki.Browser.requestAppFullscreen().catch(() => {});
     }
   }
 
@@ -269,7 +261,7 @@
       if (active) await exitFullscreen();
       else {
         if (currentFullscreen()) await exitFullscreen();
-        await requestFullscreen();
+        await Kroki.Browser.requestAppFullscreen();
       }
     } catch {                                                            }
     scheduleFullscreenSync();

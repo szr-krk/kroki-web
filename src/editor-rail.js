@@ -21,16 +21,6 @@ function editorCurrentFullscreenElement() {
     || null;
 }
 
-async function editorRequestAppFullscreen() {
-  if (window.Kroki?.Browser?.fullscreenEnabled === false) return undefined;
-  const target = document.documentElement;
-  const request = target.requestFullscreen
-    || target.webkitRequestFullscreen
-    || target.mozRequestFullScreen
-    || target.msRequestFullscreen;
-  if (request) await request.call(target);
-}
-
 async function editorExitAppFullscreen() {
   if (window.Kroki?.Browser?.fullscreenEnabled === false) return undefined;
   const exit = document.exitFullscreen
@@ -216,7 +206,7 @@ async function toggleEditorFullscreen(event) {
 
         }
       }
-      await editorRequestAppFullscreen();
+      await window.Kroki.Browser.requestAppFullscreen();
     }
   } catch {
     scheduleEditorFullscreenButtonSync();
